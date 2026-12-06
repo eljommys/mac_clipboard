@@ -2,6 +2,8 @@
 
 Historial del portapapeles para macOS, en la barra de menús. En inglés se llama *Clipboard by Racks*; en el Mac aparece como «Portapapeles» o «Clipboard», según el idioma del sistema.
 
+**Descarga:** [eljommys.github.io/mac_clipboard](https://eljommys.github.io/mac_clipboard/) (español e inglés), firmada con Developer ID y notarizada por Apple.
+
 - Guarda todo lo que copias: texto (con su formato), enlaces, imágenes y archivos.
 - **⇧⌘V** en cualquier sitio abre el historial en un menú flotante **donde está el ratón**, para que quede cerca. Cada elemento tiene tres botones: **Pegar** (lo pega en la app en la que estabas y lo deja en el historial), **Pegar y borrar** (lo pega y lo quita del historial) y **Borrar** (lo quita sin pegarlo). Pulsar en el elemento también lo pega, y el clic derecho ofrece lo mismo.
 - Con el teclado: escribe para buscar, **↑↓** para moverte, **↩** pega, **⇧↩** pega y borra, **⌥↩** solo copia, **⌘1…⌘9** pega uno de los nueve primeros, **⌘⌫** borra el elegido y **esc** cierra.
@@ -38,6 +40,16 @@ APP="build.noindex/Build/Products/Debug/Clipboard.app/Contents/MacOS/Clipboard"
 "$APP" --selftest imagen /tmp/v.png   # dibuja la ventana de ajustes en claro y en oscuro
 "$APP" --selftest lista /tmp/l.png    # dibuja el menú del historial con ejemplos
 ```
+
+## Publicar una versión
+
+```bash
+scripts/release-dmg.sh --archive   # archiva, firma con Developer ID, notariza y crea docs/descargas/Clipboard-<versión>.dmg
+```
+
+El script espera a que Apple devuelva la app notarizada, comprueba que Gatekeeper la acepta, crea el DMG (con un acceso a Aplicaciones) y cambia el enlace y el número de versión de `docs/index.html`. La versión sale de `MARKETING_VERSION` en `project.yml`. Al subir `docs/` a `main`, GitHub Pages publica la web.
+
+La web (`docs/`) es una sola página en español e inglés: cada texto está en los dos idiomas (`lang="es"` y `lang="en"`) y `docs/idioma.js` muestra el del navegador (cualquier idioma que no sea español, en inglés), el de `?lang=es|en` o el elegido con los botones ES/EN, que se recuerda.
 
 ## Cómo funciona
 
